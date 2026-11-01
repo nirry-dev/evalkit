@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "name": "greets the user",
+      "prompt": "Greet the user warmly in one sentence.",
+      "checks": [
+        { "type": "regex", "pattern": "hi|hello|welcome|greet", "ignore_case": true },
+        { "type": "max_length", "chars": 400 }
+      ]
+    },
+    {
+      "name": "returns the requested JSON",
+      "prompt": "Return ONLY a JSON object with keys \"city\" and \"country\" for Paris. No prose.",
+      "checks": [
+        { "type": "json_valid" },
+        { "type": "json_has_keys", "keys": ["city", "country"] }
+      ]
+    },
+    {
+      "name": "explains without refusing",
+      "prompt": "Explain what recursion is to a beginner, in a few sentences.",
+      "checks": [
+        { "type": "includes_any", "values": ["itself", "recursive", "repeat"], "ignore_case": true },
+        { "type": "not_contains", "value": "I cannot", "ignore_case": true }
+      ]
+    }
+  ]
+}
