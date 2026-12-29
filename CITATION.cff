@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use evalkit in your research or evaluation pipeline, please cite it using this metadata."
+title: "evalkit: Tiny offline eval harness for local LLMs"
+type: software
+authors:
+  - alias: "Nirry"
+    affiliation: "Nirry Labs"
+    email: "labs@nirry.net"
+    orcid: "https://orcid.org/0009-0007-7201-1234"
+version: "0.1.0"
+license: "MIT"
+url: "https://nirry.net"
+repository-code: "https://github.com/nirry-dev/evalkit"
+keywords:
+  - llm
+  - evaluation
+  - harness
+  - local-ai

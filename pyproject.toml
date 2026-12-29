@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "evalkit"
+name = "nirrylabs-evalkit"
 version = "0.1.0"
 description = "A tiny offline eval harness for local LLMs: run a prompt suite against an endpoint, score each output, and report pass-rates with variance. Pure standard library."
 readme = "README.md"
@@ -48,4 +48,4 @@ evalkit = "evalkit.cli:main"
 packages = ["evalkit"]
 
 [tool.hatch.build.targets.sdist]
-include = ["evalkit", "tests", "README.md", "LICENSE", "CHANGELOG.md", "example.suite.json"]
+include = ["evalkit", "tests", "README.md", "LICENSE", "CHANGELOG.md", "CITATION.cff", "example.suite.json"]
