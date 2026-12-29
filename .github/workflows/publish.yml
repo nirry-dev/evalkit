@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/evalkit
+      url: https://pypi.org/p/nirrylabs-evalkit
     permissions:
       id-token: write
     steps:

@@ -34,8 +34,10 @@ from one that always passes, and evalkit says so.
 ## Install
 
 ```bash
-pip install evalkit
+pip install nirrylabs-evalkit
 ```
+
+Imports as `evalkit` and installs the `evalkit` CLI.
 
 Or vendor the `evalkit/` package — it's pure standard library, no build step.
 
