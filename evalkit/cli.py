@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 import urllib.error
@@ -72,6 +73,18 @@ def _print(report: Report, suite: str, model: str) -> None:
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = _build_parser().parse_args(argv)
 
+    if not math.isfinite(args.min_pass_rate) or not (0.0 <= args.min_pass_rate <= 1.0):
+        print(f"evalkit: --min-pass-rate must be finite and between 0.0 and 1.0 (got {args.min_pass_rate})", file=sys.stderr)
+        return 2
+
+    headers = {}
+    if args.api_key_env:
+        key = os.environ.get(args.api_key_env)
+        if not key:
+            print(f"evalkit: ${args.api_key_env} is not set", file=sys.stderr)
+            return 2
+        headers["authorization"] = f"Bearer {key}"
+
     try:
         cases = load_suite(args.suite)
     except SuiteError as err:
@@ -80,12 +93,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if not cases:
         print("evalkit: the suite has no cases", file=sys.stderr)
         return 2
-
-    headers = {}
-    if args.api_key_env:
-        key = os.environ.get(args.api_key_env)
-        if key:
-            headers["authorization"] = f"Bearer {key}"
 
     generate = make_generate(args.url, args.model, headers, args.max_tokens, args.timeout, args.temperature)
     report = run_suite(cases, generate, repeats=args.repeats, concurrency=args.concurrency)

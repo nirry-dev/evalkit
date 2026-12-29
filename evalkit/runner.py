@@ -135,7 +135,7 @@ def load_suite(path) -> List[dict]:
     try:
         with open(path, encoding="utf-8") as handle:
             data = json.load(handle)
-    except OSError as err:
+    except (OSError, UnicodeDecodeError) as err:
         raise SuiteError(f"cannot read suite {path}: {err}") from None
     except json.JSONDecodeError as err:
         raise SuiteError(f"suite {path} is not valid JSON: {err}") from None
