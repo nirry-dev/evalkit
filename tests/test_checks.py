@@ -47,7 +47,21 @@ class TestCheckers(unittest.TestCase):
         self.assertFalse(ok("x", {"type": "nonsense"}))
         passed, reason = evaluate_check("x", {"type": "contains"})  # no "value"
         self.assertFalse(passed)
+        self.assertIn("invalid check", reason)
         self.assertIn("missing field", reason)
+
+    def test_invalid_check_values_return_failure(self):
+        for check in [
+            {"type": "regex", "pattern": "[unclosed"},
+            {"type": "not_regex", "pattern": "("},
+            {"type": "max_length"},
+            {"type": "min_length", "chars": "five"},
+            {"type": "contains", "value": 123},
+            {"type": "includes_all", "values": None},
+        ]:
+            passed, reason = evaluate_check("abc", check)
+            self.assertFalse(passed, msg=f"expected failure for {check}")
+            self.assertIn("invalid check", reason)
 
 
 if __name__ == "__main__":

@@ -116,4 +116,6 @@ def evaluate_check(output: str, check: dict) -> Tuple[bool, str]:
     try:
         return checker(output, check)
     except KeyError as err:
-        return False, f"check {kind!r} is missing field {err}"
+        return False, f"invalid check {kind!r}: missing field {err}"
+    except (TypeError, ValueError, re.error) as err:
+        return False, f"invalid check {kind!r}: {err}"

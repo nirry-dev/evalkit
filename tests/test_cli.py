@@ -6,6 +6,7 @@ import threading
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from unittest import mock
 
 from evalkit.cli import main
 
@@ -92,6 +93,27 @@ class TestCli(unittest.TestCase):
         with open(bad, "w", encoding="utf-8") as f:
             f.write("{not json")
         self.assertEqual(run([bad, "--url", self.url])[0], 2)
+
+    def test_invalid_min_pass_rate_exit_2(self):
+        suite = self._suite([{"name": "a", "prompt": "hi", "checks": [{"type": "contains", "value": "hi"}]}])
+        for bad_rate in ["-0.1", "1.1", "nan", "inf", "-inf"]:
+            code, _, err = run([suite, "--url", self.url, f"--min-pass-rate={bad_rate}"])
+            self.assertEqual(code, 2, msg=f"expected exit 2 for --min-pass-rate={bad_rate}")
+            self.assertIn("min-pass-rate", err)
+
+    def test_api_key_env_missing_or_empty_exits_2(self):
+        suite = self._suite([{"name": "a", "prompt": "hi", "checks": [{"type": "contains", "value": "hi"}]}])
+        env_var = "EVALKIT_TEST_MISSING_KEY"
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop(env_var, None)
+            code, _, err = run([suite, "--url", self.url, "--api-key-env", env_var])
+            self.assertEqual(code, 2)
+            self.assertIn(env_var, err)
+
+        with mock.patch.dict(os.environ, {env_var: ""}, clear=False):
+            code, _, err = run([suite, "--url", self.url, "--api-key-env", env_var])
+            self.assertEqual(code, 2)
+            self.assertIn(env_var, err)
 
 
 if __name__ == "__main__":

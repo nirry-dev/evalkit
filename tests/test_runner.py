@@ -78,6 +78,13 @@ class TestLoadSuite(unittest.TestCase):
         with self.assertRaises(SuiteError):
             load_suite(os.path.join(self.dir.name, "nope.json"))
 
+    def test_invalid_utf8_raises_suite_error(self):
+        path = os.path.join(self.dir.name, "bad_utf8.json")
+        with open(path, "wb") as f:
+            f.write(b"\xff\xfe\x00\x01")
+        with self.assertRaises(SuiteError):
+            load_suite(path)
+
 
 if __name__ == "__main__":
     unittest.main()

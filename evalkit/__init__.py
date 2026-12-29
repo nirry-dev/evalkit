@@ -17,7 +17,7 @@ with the standard library too.
 from .checks import CHECKERS, evaluate_check
 from .runner import CaseReport, Report, RunResult, SuiteError, load_suite, run_suite
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "run_suite",
